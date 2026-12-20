@@ -1,6 +1,11 @@
 name: EtereaAliases
-version: 1.0.0
+version: '${version}'
 main: br.com.eterea.aliases.EtereaAliases
 api-version: '1.21'
-author: EtereaMc
+authors: [BrattiMC]
 description: Sistema configurável de aliases e subcomandos.
+
+permissions:
+  etereaaliases.admin:
+    description: Permite usar /etereaaliases reload.
+    default: op

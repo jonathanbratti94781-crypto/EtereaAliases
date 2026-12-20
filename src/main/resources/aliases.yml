@@ -1,86 +1,72 @@
+config-version: 1
+
+# ===========================================
+# EtereaAliases - Aliases
+# ===========================================
+# Documentação completa no README.md.
+#
+# Cada alias aceita:
+#   permission:   permissão necessária (opcional; sem ela todos podem usar)
+#   description:  descrição do comando (opcional)
+#   player-only:  true/false (opcional)
+#   execute:      as: PLAYER ou CONSOLE / command: "comando sem a barra"
+#   arguments:    required, defaults, players, types
+#   subcommands:  subcomandos (usado no lugar de execute/arguments/player-only)
+#
+# Placeholders: {arg:1}, {arg:2}... e {args} (todos os argumentos).
+# Em execução como CONSOLE, {args} não é permitido e cada {arg:N}
+# precisa de um tipo explícito (arguments.types ou arguments.players).
+
 aliases:
-  terreno:
-    permission: "etereaaliases.terreno"
-    description: "Comandos de proteção de terrenos"
-    subcommands:
-      claim:
-        permission: "etereaaliases.terreno.claim"
-        execute:
-          as: PLAYER
-          command: "claim"
 
-      confiar:
-        permission: "etereaaliases.terreno.confiar"
-        arguments:
-          required: 1
-          players: [1]
-        execute:
-          as: PLAYER
-          command: "trust {args}"
-
-      baus:
-        permission: "etereaaliases.terreno.baus"
-        arguments:
-          required: 1
-          players: [1]
-        execute:
-          as: PLAYER
-          command: "containertrust {args}"
-
-      acesso:
-        permission: "etereaaliases.terreno.acesso"
-        arguments:
-          required: 1
-          players: [1]
-        execute:
-          as: PLAYER
-          command: "accesstrust {args}"
-
-      gerenciar:
-        permission: "etereaaliases.terreno.gerenciar"
-        arguments:
-          required: 1
-          players: [1]
-        execute:
-          as: PLAYER
-          command: "permissiontrust {args}"
-
-      remover:
-        permission: "etereaaliases.terreno.remover"
-        arguments:
-          required: 1
-          players: [1]
-        execute:
-          as: PLAYER
-          command: "untrust {args}"
-
-      lista:
-        permission: "etereaaliases.terreno.lista"
-        execute:
-          as: PLAYER
-          command: "trustlist"
-
-      abandonar:
-        permission: "etereaaliases.terreno.abandonar"
-        execute:
-          as: PLAYER
-          command: "abandonclaim"
-
-      abandonartodos:
-        permission: "etereaaliases.terreno.abandonartodos"
-        execute:
-          as: PLAYER
-          command: "abandonallclaims"
-
-      meus:
-        permission: "etereaaliases.terreno.meus"
-        execute:
-          as: PLAYER
-          command: "claimslist"
-
-  spawn:
-    permission: "etereaaliases.spawn"
-    description: "Ir para o spawn"
+  # Alias simples.
+  ajuda:
+    permission: "etereaaliases.ajuda"
+    description: "Mostra a ajuda do servidor"
     execute:
       as: PLAYER
-      command: "warp spawn"
+      command: "help"
+
+  # Argumento obrigatório (posição 1) e opcional com valor padrão (posição 2).
+  anunciar:
+    permission: "etereaaliases.anunciar"
+    description: "Envia uma mensagem com um prefixo"
+    arguments:
+      required: 1
+      defaults:
+        2: "Servidor"
+    execute:
+      as: PLAYER
+      command: "say [{arg:2}] {arg:1}"
+
+  # Alias com subcomandos e argumento do tipo PLAYER.
+  jogador:
+    permission: "etereaaliases.jogador"
+    description: "Comandos relacionados a jogadores"
+    subcommands:
+      ir:
+        permission: "etereaaliases.jogador.ir"
+        arguments:
+          required: 1
+          types:
+            1: PLAYER
+        execute:
+          as: PLAYER
+          command: "tp {arg:1}"
+
+      lista:
+        permission: "etereaaliases.jogador.lista"
+        execute:
+          as: PLAYER
+          command: "list"
+
+  # Exemplo de execução como CONSOLE (descomente para usar).
+  # darmaca:
+  #   permission: "etereaaliases.darmaca"
+  #   arguments:
+  #     required: 1
+  #     types:
+  #       1: PLAYER
+  #   execute:
+  #     as: CONSOLE
+  #     command: "give {arg:1} apple 1"

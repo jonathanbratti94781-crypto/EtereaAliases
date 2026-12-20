@@ -1,0 +1,38 @@
+config-version: 1
+
+# ===========================================
+# EtereaAliases - Mensagens
+# ===========================================
+
+messages:
+
+  # Permissões
+  no-permission: "&cVocê não tem permissão para usar este comando."
+  no-subcommand-permission: "&cVocê não tem permissão para usar este subcomando."
+
+  # Execução
+  player-only: "&cEste comando só pode ser executado por um jogador."
+  player-required: "&cEste alias precisa ser executado por um jogador."
+  invalid-execution-type: "&cTipo de execução inválido: &f{type}"
+
+  # Argumentos
+  insufficient-arguments: "&cArgumentos insuficientes. Quantidade necessária: &f{required}"
+  player-not-found: "&cJogador não encontrado ou offline: &f{player}"
+
+  # Subcomandos
+  unknown-subcommand: "&cSubcomando desconhecido. Use &f/{alias} &cpara ver a ajuda."
+  help-title: "&b&lComandos disponíveis:"
+  help-entry: "&8- &b/{alias} {subcommand}"
+
+  # Configuração
+  no-action: "&cEste alias não possui uma ação configurada."
+  missing-command: "&cComando de destino não configurado."
+
+  # Reload
+  reload-success: "&aConfigurações do EtereaAliases recarregadas com sucesso!"
+  reload-failure: "&cFalha ao recarregar aliases. Consulte o console."
+  reload-usage: "&bUso: /etereaaliases reload"
+  reload-conflict: "&eAlias ignorado por conflito com outro comando: &f/{alias}"
+
+  invalid-argument-type: "&cArgumento &f{index} &cinválido. Tipo esperado: &f{type}&c. Valor recebido: &f{value}"
+  
